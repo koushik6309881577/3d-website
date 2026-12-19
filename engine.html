@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Engine — Royal Enfield</title>
+<meta name="description" content="Mechanical at heart. Scrub the assembly yourself and watch a four-stroke cycle run live.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23b08d57' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23b08d57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="engine">
+<header class="nav" role="banner"><div class="in">
+  <a class="brand" href="index.html" aria-label="Royal Enfield home"><i></i>Royal Enfield</a>
+  <nav aria-label="Primary"><ul class="links"><li><a href="index.html">Overview</a></li><li><a href="engine.html" class="on" aria-current="page">Engine</a></li><li><a href="powertrain.html">Powertrain</a></li><li><a href="build.html">Build</a></li><li><a href="collection.html">Collection</a></li><li><a href="specs.html">Specs</a></li><li><a href="buy.html">Buy</a></li></ul></nav>
+  <a class="btn sm nav-cta" href="buy.html">Experience the Machine</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv">01 · Engine</span>
+    <h1 class="rv d1">Mechanical at heart.</h1>
+    <p class="lead rv d2">Precision-built engine architecture, tuned for torque, balance, and long-distance confidence.</p>
+  </div>
+</section>
+
+<section class="section" id="lab" style="padding-top:20px">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px">
+      <div><span class="eyebrow">Assembly lab</span><h2 style="margin-top:14px;font-size:clamp(30px,4.2vw,56px)">You control the build.</h2></div>
+      <div class="chips" role="group" aria-label="Quick states"><button class="chip" data-v="0">Exploded</button><button class="chip" data-v="50">Half</button><button class="chip on" data-v="100">Assembled</button><button class="chip" data-play>▶ Play</button></div>
+    </div>
+    <div class="lab rv">
+      <canvas id="labcv" width="1600" height="900" role="img" aria-label="Interactive assembly viewer"></canvas>
+      <div class="ctl"><label for="scrub">Explode</label><input type="range" id="scrub" min="0" max="100" value="100" aria-label="Assembly progress"><label for="scrub">Assemble</label><output id="scrubout">100%</output></div>
+    </div>
+    <p class="note">Drag the slider to disassemble and reassemble the machine. Rendered from the 81-frame film sequence.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">Four strokes · one heartbeat</span>
+      <h2 style="margin:16px 0 22px;font-size:clamp(32px,4.4vw,60px)">Intake. Compression. Power. Exhaust.</h2>
+      <p class="lead">Two full turns of the crank for every power stroke. Slow it down, speed it up, and watch the valves, piston and spark keep time.</p>
+      <div class="legend" id="legend">
+        <div data-s="0"><b>01</b><span><strong>Power.</strong> Spark ignites the charge; expanding gas drives the piston down.</span></div>
+        <div data-s="1"><b>02</b><span><strong>Exhaust.</strong> The exhaust valve opens and the piston sweeps spent gas out.</span></div>
+        <div data-s="2"><b>03</b><span><strong>Intake.</strong> The intake valve opens; fresh air and fuel are drawn in.</span></div>
+        <div data-s="3"><b>04</b><span><strong>Compression.</strong> Both valves shut; the piston squeezes the mixture.</span></div>
+      </div>
+      <div class="lab" style="margin-top:34px;border-radius:18px"><div class="ctl" style="position:static;background:none"><label for="rpm">Speed</label><input type="range" id="rpm" min="6" max="140" value="30" aria-label="Engine cycle speed"><output id="rpmout">30</output></div></div>
+    </div>
+    <div class="cyl rv d1" data-tilt="5">
+      <svg id="cyl" viewBox="0 0 520 560" role="img" aria-label="Animated single-cylinder four-stroke engine cutaway">
+        <defs>
+          <linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#2d2f35"/><stop offset=".5" stop-color="#7b7f88"/><stop offset="1" stop-color="#2a2c31"/></linearGradient>
+          <linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#55575e"/><stop offset=".5" stop-color="#b9bcc4"/><stop offset="1" stop-color="#4a4c53"/></linearGradient>
+          <radialGradient id="gf"><stop offset="0" stop-color="#fff7d6"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+          <pattern id="fins" width="10" height="14" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="#26282d"/></pattern>
+        </defs>
+        <!-- fins -->
+        <rect x="150" y="150" width="220" height="210" fill="url(#fins)" opacity=".9"/>
+        <rect x="188" y="40" width="144" height="120" rx="10" fill="#1a1b1f" stroke="#555962"/>
+        <!-- cylinder walls -->
+        <rect x="196" y="150" width="14" height="230" fill="url(#gm)"/><rect x="310" y="150" width="14" height="230" fill="url(#gm)"/>
+        <!-- chamber gas -->
+        <rect id="gas" x="210" y="118" width="100" height="100" fill="rgba(120,160,255,.2)"/>
+        <circle id="flash" cx="260" cy="128" r="0" fill="url(#gf)"/>
+        <!-- head underside -->
+        <path d="M196 118 H324 V104 H196Z" fill="#2a2c31" stroke="#6b6f79"/>
+        <!-- valves -->
+        <g id="vi"><line x1="232" y1="40" x2="232" y2="118" stroke="#b9bcc4" stroke-width="5"/><rect x="220" y="114" width="24" height="6" rx="2" fill="#d9dbe0"/></g>
+        <g id="ve"><line x1="288" y1="40" x2="288" y2="118" stroke="#b9bcc4" stroke-width="5"/><rect x="276" y="114" width="24" height="6" rx="2" fill="#d9dbe0"/></g>
+        <rect x="256" y="92" width="8" height="26" fill="#3a3d44"/><circle cx="260" cy="90" r="6" fill="#b08d57"/>
+        <text x="232" y="30" fill="#8f939a" font-size="11" text-anchor="middle" letter-spacing="2">IN</text><text x="288" y="30" fill="#8f939a" font-size="11" text-anchor="middle" letter-spacing="2">EX</text>
+        <!-- piston + rod + crank -->
+        <g id="piston"><rect x="212" y="0" width="96" height="62" rx="6" fill="url(#gp)" stroke="#888"/><rect x="212" y="10" width="96" height="4" fill="#222"/><rect x="212" y="20" width="96" height="3" fill="#222"/><circle cx="260" cy="42" r="8" fill="#15161a" stroke="#b08d57"/></g>
+        <line id="rod" stroke="url(#gp)" stroke-width="14" stroke-linecap="round"/>
+        <g id="crank"><circle cx="260" cy="470" r="62" fill="#17181c" stroke="#555962" stroke-width="2"/><path d="M260 470 L260 418 A52 52 0 0 1 312 470Z" fill="#2c2e34" opacity="0"/>
+          <circle cx="260" cy="470" r="62" fill="none" stroke="#b08d57" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
+          <path d="M260 470 L260 410" stroke="#3a3d44" stroke-width="26" stroke-linecap="round"/><circle cx="260" cy="470" r="14" fill="#8f939a"/><circle cx="260" cy="410" r="10" fill="#b08d57"/><circle cx="260" cy="530" r="22" fill="#25272c" stroke="#444"/></g>
+        <text id="stage" x="260" y="552" fill="#b08d57" font-size="13" text-anchor="middle" letter-spacing="4"></text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g4" style="gap:44px 28px;margin-bottom:80px">
+      <div class="rv"><div class="stat"><span data-count="349">0</span><small>cc</small></div><div class="statlbl">Displacement</div></div>
+      <div class="rv d1"><div class="stat"><span data-count="72">0</span><small>mm</small></div><div class="statlbl">Bore</div></div>
+      <div class="rv d2"><div class="stat"><span data-count="85.8">0</span><small>mm</small></div><div class="statlbl">Stroke — long &amp; torquey</div></div>
+      <div class="rv d3"><div class="stat"><span data-count="2">0</span><small>valves</small></div><div class="statlbl">Single overhead cam</div></div>
+    </div>
+    <div class="grid g3">
+      <div class="card rv"><span class="eyebrow">Layout</span><h3>Long-stroke single</h3><p>A long stroke favours low-down pull over top-end shriek — the engine feels strongest where real roads are ridden.</p></div>
+      <div class="card rv d1"><span class="eyebrow">Smoothness</span><h3>Balancer shaft</h3><p>A counter-rotating balancer shaft cancels primary vibration, keeping the thump characterful but never tiring.</p></div>
+      <div class="card rv d2"><span class="eyebrow">Cooling</span><h3>Air &amp; oil</h3><p>Deep brushed fins shed heat to the airstream while engine oil carries it away from the hottest zones.</p></div>
+    </div>
+    <p class="note">Specification shown for the 349 cc single-cylinder engine. Indicative figures.</p>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2 class="rv">Hear it for yourself.</h2><div class="row rv d1"><a class="btn solid" href="powertrain.html">Follow the power →</a><a class="btn ghost" href="buy.html#ride">Book a test ride</a></div></div></section>
+
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="index.html"><i></i>Royal Enfield</a><p style="margin-top:18px;font-size:14.5px;max-width:34ch">Built with soul. Engineered for the road. Timeless motorcycling, refined for today.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="index.html">Overview</a></li><li><a href="engine.html">Engine</a></li><li><a href="powertrain.html">Powertrain</a></li><li><a href="build.html">Build</a></li></ul></div>
+    <div><h4>Machines</h4><ul><li><a href="collection.html">Collection</a></li><li><a href="specs.html">Specs</a></li><li><a href="buy.html">Configure</a></li><li><a href="buy.html#ride">Book a test ride</a></li></ul></div>
+    <div><h4>Heritage</h4><ul><li><a href="index.html#heritage">Since 1901</a></li><li><a href="build.html#craft">Craft</a></li><li><a href="engine.html#lab">Assembly lab</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Concept project. Not affiliated with, or endorsed by, Royal Enfield / Eicher Motors Ltd. Royal Enfield is a trademark of its owner.</span><span>Illustrations are stylised; figures are indicative — confirm on royalenfield.com.</span></div>
+</div></footer>
+<script src="js/bikes.js"></script>
+<script src="js/main.js"></script>
+<script>document.querySelectorAll('[data-bike]').forEach(function(el){var b=RE.BIKES.find(function(x){return x.id===el.dataset.bike});if(b)el.innerHTML=RE.bikeImg(b)});</script>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},cv=$('#labcv'),ctx=cv.getContext('2d',{alpha:false}),sl=$('#scrub'),out=$('#scrubout');
+  var seq=FrameSeq({}),MINF=9,cur=100,tgt=100,playing=false,dir=-1;
+  function paintRange(el){el.style.setProperty('--v',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+  function draw(v){
+    var f=MINF+(81-MINF)*v/100,a=seq.nearest(Math.floor(f)),b=seq.nearest(Math.ceil(f)),t=f-Math.floor(f);
+    ctx.globalAlpha=1;ctx.fillStyle='#050505';ctx.fillRect(0,0,cv.width,cv.height);
+    var s=cv.width/1280*1.0,dw=1280*s,dh=720*s,x=(cv.width-dw)/2,y=(cv.height-dh)/2;
+    if(a&&seq.imgs[a])ctx.drawImage(seq.imgs[a],x,y,dw,dh);
+    if(b&&b!==a&&t>.02&&seq.imgs[b]){ctx.globalAlpha=t;ctx.drawImage(seq.imgs[b],x,y,dw,dh);ctx.globalAlpha=1}
+  }
+  function tick(){
+    if(playing){tgt+=dir*.55;if(tgt<=0){tgt=0;dir=1}if(tgt>=100){tgt=100;dir=-1}sl.value=tgt}
+    cur+=(tgt-cur)*(playing?1:.14);
+    out.textContent=Math.round(cur)+'%';paintRange(sl);draw(cur);requestAnimationFrame(tick)
+  }
+  sl.addEventListener('input',function(){playing=false;pl.classList.remove('on');tgt=+sl.value});
+  var pl=document.querySelector('[data-play]');
+  pl.addEventListener('click',function(){playing=!playing;pl.classList.toggle('on',playing);pl.textContent=playing?'❚❚ Pause':'▶ Play'});
+  document.querySelectorAll('[data-v]').forEach(function(c){c.addEventListener('click',function(){playing=false;pl.classList.remove('on');pl.textContent='▶ Play';tgt=+c.dataset.v;sl.value=tgt;document.querySelectorAll('[data-v]').forEach(function(x){x.classList.toggle('on',x===c)})})});
+  seq.load();tick();
+
+  /* ---- four-stroke cylinder ---- */
+  var piston=$('#piston'),rod=$('#rod'),crank=$('#crank'),gas=$('#gas'),flash=$('#flash'),vi=$('#vi'),ve=$('#ve'),stg=$('#stage');
+  var rpm=$('#rpm'),rout=$('#rpmout'),leg=document.querySelectorAll('#legend div');
+  var cx=260,cy=470,r=60,l=190,ang=0,last=performance.now(),names=['POWER','EXHAUST','INTAKE','COMPRESSION'];
+  function paint(){paintRange(rpm);rout.textContent=rpm.value}
+  rpm.addEventListener('input',paint);paint();
+  function lerp(a,b,t){return a+(b-a)*t}
+  function lobe(a,s,e){if(a<s||a>e)return 0;return Math.sin((a-s)/(e-s)*Math.PI)}
+  function frame(now){
+    var dt=(now-last)/1000;last=now;ang=(ang+dt*(+rpm.value)*6)%720; /* 720deg = one full 4-stroke cycle */
+    var th=(ang%360)*Math.PI/180;
+    var px=cx+r*Math.sin(th),py=cy-r*Math.cos(th);
+    var pinY=py-Math.sqrt(l*l-Math.pow(r*Math.sin(th),2));
+    piston.setAttribute('transform','translate(0,'+(pinY-42)+')');
+    rod.setAttribute('x1',cx);rod.setAttribute('y1',pinY);rod.setAttribute('x2',px);rod.setAttribute('y2',py);
+    crank.setAttribute('transform','rotate('+(ang%360)+' '+cx+' '+cy+')');
+    var top=pinY-42+0; gas.setAttribute('y',118);gas.setAttribute('height',Math.max(0,top-118));
+    var stage=Math.floor(ang/180);
+    var col=['rgba(255,140,50,.45)','rgba(160,160,170,.2)','rgba(110,160,255,.32)','rgba(255,200,120,.3)'][stage];gas.setAttribute('fill',col);
+    var li=lobe(ang,350,560)+lobe(ang+720,350,560),le=lobe(ang,160,370);
+    if(ang>=350&&ang<=560)li=lobe(ang,350,560);else li=0;
+    if(ang<=20){ /* tail of intake lobe wraps */ }
+    vi.setAttribute('transform','translate(0,'+(li*10)+')');ve.setAttribute('transform','translate(0,'+(le*10)+')');
+    var sp=ang<28?1-ang/28:0;flash.setAttribute('r',sp>0?(30+sp*60):0);flash.setAttribute('opacity',sp);
+    stg.textContent=names[stage]+' · '+Math.round(ang)+'°';
+    leg.forEach(function(d,i){d.style.opacity=i===stage?1:.35;d.style.transition='opacity .4s'});
+    requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

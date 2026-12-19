@@ -1,0 +1,76 @@
+<!-- Buy — Royal Enfield | Configure your machine in colour and book a test ride. -->
+<section class="phero" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="eyebrow rv">05 · Buy</span>
+    <h1 class="rv d1">Make it yours.</h1>
+    <p class="lead rv d2">Choose a machine, add what you need — then book a test ride.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap conf">
+    <div class="preview rv" data-tilt="3">
+      <div class="bike" id="pv"></div>
+      <div class="name"><h3 id="pv-name"></h3><span id="pv-col"></span></div>
+    </div>
+
+    <div>
+      <div class="opt"><h4>1 · Machine</h4><div class="pick" id="models"></div></div>
+      <div class="opt"><h4>2 · Colourway</h4><div class="swname" id="swn" style="margin:0;font-size:17px"></div></div>
+      <div class="opt"><h4>3 · Accessories</h4>
+        <div class="acc">
+          <label><input type="checkbox" id="a-screen"> Touring windscreen</label>
+          <label><input type="checkbox" id="a-stripe"> Bronze pinstripe</label>
+          <label><input type="checkbox" id="a-guard"> Engine guard</label>
+          <label><input type="checkbox" id="a-rack"> Luggage rack</label>
+        </div>
+      </div>
+      <div class="summary" id="sum"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ride" style="padding-top:20px">
+  <div class="wrap" style="max-width:860px">
+    <span class="eyebrow">Test ride</span>
+    <h2 style="margin:14px 0 14px;font-size:clamp(30px,4.2vw,56px)">Feel it before you decide.</h2>
+    <p class="lead" style="margin-bottom:34px">Leave your details and your preferred time. Your configuration above is included.</p>
+    <form class="form card" id="form" novalidate>
+      <div class="f2"><div class="field"><label for="n">Full name</label><input id="n" name="name" autocomplete="name" required></div><div class="field"><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div></div>
+      <div class="f2"><div class="field"><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel"></div><div class="field"><label for="c">City</label><input id="c" autocomplete="address-level2" required></div></div>
+      <div class="field"><label for="t">Preferred time</label><select id="t"><option>Weekday morning</option><option>Weekday evening</option><option>Weekend morning</option><option>Weekend afternoon</option></select></div>
+      <div class="field"><label for="m">Anything else?</label><textarea id="m" rows="3" placeholder="Riding experience, questions, finance…"></textarea></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn solid" type="submit">Request test ride →</button><button class="btn ghost" type="button" id="copy">Copy my configuration</button></div>
+      <p class="note" style="margin:6px 0 0">This is a concept site with no server — nothing is transmitted or stored. Submitting shows a confirmation and a summary you can copy.</p>
+    </form>
+    <div class="success card" id="ok"><span class="eyebrow">Thank you</span><h3 id="ok-h"></h3><p id="ok-p"></p><div style="margin-top:24px"><a class="btn ghost" href="index.html">Back to the film</a></div></div>
+  </div>
+</section>
+<!--SCRIPTS-->
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},B=RE.BIKES;
+  var st={m:0};
+  var h=location.hash.slice(1),mi=B.findIndex(function(b){return b.id===h});if(mi>=0)st.m=mi;
+  function models(){$('#models').innerHTML='';B.forEach(function(b,i){var x=document.createElement('button');x.className=i===st.m?'on':'';x.innerHTML='<span>'+b.name+'</span><small>'+b.tag+'</small>';x.onclick=function(){st.m=i;render()};$('#models').appendChild(x)})}
+  function sw(){var b=B[st.m];$('#swn').innerHTML='<span class="swatch" style="background:'+b.color+'"></span>'+b.cname}
+  function acc(){return[['a-screen','Touring windscreen'],['a-stripe','Bronze pinstripe'],['a-guard','Engine guard'],['a-rack','Luggage rack']].filter(function(a){return $('#'+a[0]).checked}).map(function(a){return a[1]})}
+  function render(){
+    var b=B[st.m];
+    $('#pv').innerHTML=RE.bikeImg(b);$('#pv-name').textContent=b.name;$('#pv-col').textContent=b.cname;
+    models();sw();
+    var a=acc();$('#sum').innerHTML=[['Machine',b.name],['Engine',b.eng],['Colourway',b.cname],['Accessories',a.length?a.join(', '):'None']].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
+    if(history.replaceState)history.replaceState(null,'','#'+b.id)}
+  ['a-screen','a-stripe','a-guard','a-rack'].forEach(function(id){$('#'+id).addEventListener('change',render)});
+  render();
+  function text(){var b=B[st.m],a=acc();return 'Royal Enfield concept configuration\nMachine: '+b.name+'\nColour: '+B[st.m].cname+'\nAccessories: '+(a.length?a.join(', '):'None')}
+  $('#copy').onclick=function(){var t=text();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Configuration copied')}).catch(function(){toast('Copy not available in this browser')})};
+  $('#form').addEventListener('submit',function(e){e.preventDefault();
+    var n=$('#n'),em=$('#e'),c=$('#c'),bad=false;[n,em,c].forEach(function(f){var ok=f.value.trim()&&(f!==em||/^\S+@\S+\.\S+$/.test(f.value));f.style.borderColor=ok?'':'#c0583a';if(!ok)bad=true});
+    if(bad){toast('Please complete the highlighted fields');return}
+    $('#form').style.display='none';$('#ok').classList.add('on');
+    $('#ok-h').textContent='Thank you, '+n.value.trim().split(' ')[0]+'.';
+    $('#ok-p').textContent='Your '+B[st.m].name+' in '+B[st.m].cname+' — '+$('#t').value.toLowerCase()+' in '+c.value.trim()+'. (Concept site: nothing was sent.)';
+    $('#ok').scrollIntoView({behavior:'smooth',block:'center'})});
+})();
+</script>

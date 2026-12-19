@@ -1,0 +1,85 @@
+<!-- Build — Royal Enfield | Crafted in metal. An exploded 3D anatomy of wheels, frame, engine and bodywork. -->
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv">03 · Build</span>
+    <h1 class="rv d1">Crafted in metal.</h1>
+    <p class="lead rv d2">Four layers of honest engineering. Scroll to pull the machine apart — and move your pointer to turn it.</p>
+  </div>
+</section>
+
+<section id="anatomy" style="height:300vh;position:relative">
+  <div style="position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden">
+    <div class="stack3d" id="s3d">
+      <div class="stack" id="stack"></div>
+    </div>
+    <div class="wrap" style="position:absolute;left:0;right:0;bottom:clamp(24px,5vh,56px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end;pointer-events:none">
+      <div><span class="eyebrow" id="lyr-n">Layer 04</span><h3 id="lyr-t" style="margin-top:6px">Bodywork &amp; lamp</h3></div>
+      <div class="chips" style="pointer-events:auto" id="lyr-chips"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="craft">
+  <div class="wrap split" style="align-items:start">
+    <div style="position:sticky;top:110px" class="rv">
+      <span class="eyebrow">The process</span>
+      <h2 style="margin:16px 0 22px;font-size:clamp(32px,4.4vw,60px)">Heritage meets precision.</h2>
+      <p class="lead">Every machine is the sum of small, deliberate decisions. Here is how a motorcycle like this comes together.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div><h3>Cast &amp; forge</h3><p>Aluminium engine castings and steel components take their first shape — dense, honest metal with presence you can feel.</p></div></div>
+      <div class="step rv"><div><h3>Machine</h3><p>Cylinders, gears and crank assemblies are finished to tight tolerances so parts mesh smoothly and last.</p></div></div>
+      <div class="step rv"><div><h3>Assemble</h3><p>Frame, suspension, engine and wheels come together in sequence — each fastener, each alignment checked.</p></div></div>
+      <div class="step rv"><div><h3>Finish</h3><p>Matte black paint, brushed fins, bronze detailing: restrained surfaces that age with dignity.</p></div></div>
+      <div class="step rv"><div><h3>Test</h3><p>Every machine is run, ridden and inspected before it leaves — because a legend has to start every morning.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <figure class="parallax-frame rv"><img src="assets/frames/f060.webp" alt="The assembled black motorcycle in a shower of sparks" loading="lazy"><figcaption>Locked in. Lit by sparks.</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow rv">Materials &amp; finish</span>
+    <h2 class="rv d1" style="margin:16px 0 44px;font-size:clamp(30px,4vw,52px)">Nothing decorative. Everything earned.</h2>
+    <div class="mats rv">
+      <div><div class="sw" style="background:linear-gradient(135deg,#1b1b1e,#08080a)"></div><h4>Matte black</h4><p>Low-sheen paint that hides nothing and flatters everything.</p></div>
+      <div><div class="sw" style="background:repeating-linear-gradient(90deg,#8f939a 0 2px,#5d6068 2px 4px)"></div><h4>Brushed alloy</h4><p>Deep cooling fins finished by hand-feel, not by gloss.</p></div>
+      <div><div class="sw" style="background:linear-gradient(135deg,#d8b878,#8c6d3f)"></div><h4>Heritage bronze</h4><p>Sparing pinstripes and badges — warmth without noise.</p></div>
+      <div><div class="sw" style="background:radial-gradient(circle at 30% 30%,#444,#0b0b0b)"></div><h4>Spoked wheels</h4><p>Wire spokes and knobbly rubber for any surface you meet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2 class="rv">See the whole family.</h2><div class="row rv d1"><a class="btn solid" href="collection.html">The collection →</a><a class="btn ghost" href="buy.html">Configure yours</a></div></div></section>
+<!--SCRIPTS-->
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var b=RE.BIKES[0],geo=Object.assign({},b.geo,{color:b.color,accent:b.accent});
+  var L=[['wheels','Wheels & brakes','Layer 01'],['frame','Frame & suspension','Layer 02'],['engine','Engine & exhaust','Layer 03'],['body','Bodywork & lamp','Layer 04']];
+  var st=$('#stack'),chips=$('#lyr-chips');
+  L.forEach(function(l,i){var d=document.createElement('div');d.className='layer';d.style.setProperty('--i',i);d.innerHTML='<em>'+l[2]+' · '+l[1]+'</em>'+RE.layerSVG(geo,l[0]);st.appendChild(d)});
+  var sec=$('#anatomy'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mx=0,focus=-1;
+  L.forEach(function(l,i){var c=document.createElement('button');c.className='chip';c.textContent=l[1];c.onmouseenter=function(){focus=i};c.onmouseleave=function(){focus=-1};c.onclick=function(){focus=focus===i?-1:i};chips.appendChild(c)});
+  var layers=st.querySelectorAll('.layer');
+  function upd(){
+    var r=sec.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(sec.offsetHeight-innerHeight)));
+    var k=t<.12?t/.12:1;                      // pull apart
+    var gap=10+k*(innerWidth<700?52:78);
+    st.style.setProperty('--gap',gap+'px');st.style.setProperty('--tilt',Math.max(0,(t-.55)/.45));st.style.setProperty('--rz',(mx*14)+(t*16));
+    var idx=Math.min(3,Math.floor(t*4.2));var act=focus>=0?focus:idx;
+    layers.forEach(function(el,i){el.style.opacity=(focus>=0||t>.15)?(i===act?1:.28):1;el.style.borderColor=i===act&&(focus>=0||t>.15)?'rgba(216,184,120,.7)':''});
+    $('#lyr-n').textContent=L[act][2];$('#lyr-t').textContent=L[act][1];
+    chips.querySelectorAll('.chip').forEach(function(c,i){c.classList.toggle('on',i===act&&(focus>=0||t>.15))});
+  }
+  addEventListener('scroll',upd,{passive:true});
+  document.addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*2;if(!reduce)upd()},{passive:true});
+  setInterval(function(){if(focus>=0)upd()},200);
+  upd();
+})();
+</script>

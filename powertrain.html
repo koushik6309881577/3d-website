@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Powertrain — Royal Enfield</title>
+<meta name="description" content="Power you can feel. Follow torque from crankshaft to contact patch.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23b08d57' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23b08d57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="powertrain">
+<header class="nav" role="banner"><div class="in">
+  <a class="brand" href="index.html" aria-label="Royal Enfield home"><i></i>Royal Enfield</a>
+  <nav aria-label="Primary"><ul class="links"><li><a href="index.html">Overview</a></li><li><a href="engine.html">Engine</a></li><li><a href="powertrain.html" class="on" aria-current="page">Powertrain</a></li><li><a href="build.html">Build</a></li><li><a href="collection.html">Collection</a></li><li><a href="specs.html">Specs</a></li><li><a href="buy.html">Buy</a></li></ul></nav>
+  <a class="btn sm nav-cta" href="buy.html">Experience the Machine</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv">02 · Powertrain</span>
+    <h1 class="rv d1">Power you can feel.</h1>
+    <p class="lead rv d2">Torque-focused engineering, optimized transmission flow, heat-managed metal architecture.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:30px" id="flowsec">
+  <div class="wrap">
+    <span class="eyebrow">The path of power</span>
+    <h2 style="margin:16px 0 0;font-size:clamp(30px,4.2vw,56px);max-width:16ch">From crank to contact patch.</h2>
+    <div class="flow" id="flow">
+      <div class="st"><i>01</i><h4>Crankshaft</h4><p>Combustion becomes rotation.</p></div>
+      <div class="st"><i>02</i><h4>Clutch</h4><p>Smooth, progressive engagement.</p></div>
+      <div class="st"><i>03</i><h4>Gearbox</h4><p>Ratios shape the character.</p></div>
+      <div class="st"><i>04</i><h4>Chain</h4><p>Final drive to the rear sprocket.</p></div>
+      <div class="st"><i>05</i><h4>Rear wheel</h4><p>Torque meets tarmac.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap split">
+    <div class="drive rv" data-tilt="4">
+      <svg id="gears" viewBox="0 0 560 420" role="img" aria-label="Two meshing gears showing the selected gear ratio">
+        <defs><radialGradient id="gg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#6a6d75"/><stop offset=".6" stop-color="#25272c"/><stop offset="1" stop-color="#121316"/></radialGradient></defs>
+        <g id="g1"></g><g id="g2"></g>
+        <text id="gl1" fill="#8f939a" font-size="11" letter-spacing="3"></text><text id="gl2" fill="#8f939a" font-size="11" letter-spacing="3"></text>
+      </svg>
+    </div>
+    <div class="rv d1">
+      <span class="eyebrow">Gearbox</span>
+      <h2 style="margin:16px 0 18px;font-size:clamp(30px,4vw,52px)">Pick a gear. Feel the ratio.</h2>
+      <p class="lead">Lower gears multiply torque; higher gears relax the engine. The driven gear grows or shrinks to match — watch how its speed changes.</p>
+      <div class="gearbox-ui" id="gbox" role="group" aria-label="Select gear"></div>
+      <div class="kv" style="margin-top:26px"><div><small>Ratio</small><b id="gr">—</b></div><div><small>Output speed</small><b id="go">—</b></div></div>
+      <p class="note" style="margin-top:14px">Ratios are illustrative, to demonstrate the principle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <span class="eyebrow">Torque delivery</span>
+        <h2 style="margin:16px 0 18px;font-size:clamp(30px,4vw,52px)">A wide, flat shove.</h2>
+        <p class="lead">Instead of peaking late, torque arrives early and stays — the reason a long-stroke single feels so strong at ordinary road speeds.</p>
+        <p class="note">Illustrative curve — not measured dyno data.</p>
+      </div>
+      <div class="rv d1 card" style="padding:26px 26px 14px">
+        <svg id="curve" viewBox="0 0 520 300" style="width:100%;height:auto" role="img" aria-label="Illustrative torque and power curve">
+          <defs><linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08d57" stop-opacity=".35"/><stop offset="1" stop-color="#b08d57" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="rgba(255,255,255,.07)"><line x1="40" y1="30" x2="500" y2="30"/><line x1="40" y1="90" x2="500" y2="90"/><line x1="40" y1="150" x2="500" y2="150"/><line x1="40" y1="210" x2="500" y2="210"/><line x1="40" y1="250" x2="500" y2="250"/></g>
+          <path id="carea" d="M40 250 C90 150 130 62 200 52 C280 42 340 56 400 90 C440 112 470 150 500 190 L500 250Z" fill="url(#ca)" opacity="0"/>
+          <path id="cT" d="M40 250 C90 150 130 62 200 52 C280 42 340 56 400 90 C440 112 470 150 500 190" fill="none" stroke="#d8b878" stroke-width="3" stroke-linecap="round"/>
+          <path id="cP" d="M40 250 C120 220 200 170 280 120 C360 72 420 58 470 66 C486 70 494 80 500 92" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <g fill="#8f939a" font-size="11"><text x="40" y="276">2000</text><text x="165" y="276">3500</text><text x="290" y="276">5000</text><text x="410" y="276">6500</text><text x="470" y="276">rpm</text></g>
+          <g font-size="11"><text x="52" y="22" fill="#d8b878">● Torque</text><text x="120" y="22" fill="rgba(255,255,255,.75)">● Power</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap grid g3">
+    <div class="card rv"><span class="eyebrow">Torque-focused</span><h3>Pull from low down</h3><p>Gearing and tune favour effortless acceleration from low revs — fewer shifts, more composure.</p></div>
+    <div class="card rv d1"><span class="eyebrow">Transmission flow</span><h3>Short, positive shifts</h3><p>Hardened gears and a precise shift drum keep every change deliberate and mechanical.</p></div>
+    <div class="card rv d2"><span class="eyebrow">Thermal</span><h3>Heat-managed metal</h3><p>Finned castings and oil circulation keep temperatures steady over long rides and slow traffic alike.</p></div>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2 class="rv">Now see how it's built.</h2><div class="row rv d1"><a class="btn solid" href="build.html">Explore the build →</a><a class="btn ghost" href="specs.html">Full specs</a></div></div></section>
+
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="index.html"><i></i>Royal Enfield</a><p style="margin-top:18px;font-size:14.5px;max-width:34ch">Built with soul. Engineered for the road. Timeless motorcycling, refined for today.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="index.html">Overview</a></li><li><a href="engine.html">Engine</a></li><li><a href="powertrain.html">Powertrain</a></li><li><a href="build.html">Build</a></li></ul></div>
+    <div><h4>Machines</h4><ul><li><a href="collection.html">Collection</a></li><li><a href="specs.html">Specs</a></li><li><a href="buy.html">Configure</a></li><li><a href="buy.html#ride">Book a test ride</a></li></ul></div>
+    <div><h4>Heritage</h4><ul><li><a href="index.html#heritage">Since 1901</a></li><li><a href="build.html#craft">Craft</a></li><li><a href="engine.html#lab">Assembly lab</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Concept project. Not affiliated with, or endorsed by, Royal Enfield / Eicher Motors Ltd. Royal Enfield is a trademark of its owner.</span><span>Illustrations are stylised; figures are indicative — confirm on royalenfield.com.</span></div>
+</div></footer>
+<script src="js/bikes.js"></script>
+<script src="js/main.js"></script>
+<script>document.querySelectorAll('[data-bike]').forEach(function(el){var b=RE.BIKES.find(function(x){return x.id===el.dataset.bike});if(b)el.innerHTML=RE.bikeImg(b)});</script>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg';
+  /* scroll-linked flow */
+  var flow=$('#flow'),sts=flow.querySelectorAll('.st');
+  function fl(){var r=flow.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.78-r.top)/(innerHeight*.5)));flow.style.setProperty('--fp',k);sts.forEach(function(s,i){s.classList.toggle('on',k>=i/4-.001&&k>0)})}
+  addEventListener('scroll',fl,{passive:true});fl();
+  /* gears */
+  var M=6,T1=14,ratios=[2.62,1.72,1.27,1,.84,.72],cur=2;
+  function gearPath(t,m){var r=t*m/2,ro=r+m*.55,rr=r-m*.7,d='',n=t,st=2*Math.PI/n;
+    for(var i=0;i<n;i++){var a=i*st,p=[[rr,-.30],[ro,-.17],[ro,.17],[rr,.30]];
+      p.forEach(function(q,j){var aa=a+q[1]*st,x=q[0]*Math.cos(aa),y=q[0]*Math.sin(aa);d+=(i===0&&j===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)})}
+    return d+'Z'}
+  function mk(g,t,cx,cy){
+    g.innerHTML='';var r=t*M/2,grp=document.createElementNS(NS,'g');grp.setAttribute('transform','translate('+cx+' '+cy+')');
+    var rot=document.createElementNS(NS,'g');grp.appendChild(rot);
+    var p=document.createElementNS(NS,'path');p.setAttribute('d',gearPath(t,M));p.setAttribute('fill','url(#gg)');p.setAttribute('stroke','#9a9ea6');p.setAttribute('stroke-width','1.2');rot.appendChild(p);
+    var ring=document.createElementNS(NS,'circle');ring.setAttribute('r',r*.62);ring.setAttribute('fill','none');ring.setAttribute('stroke','#b08d57');ring.setAttribute('stroke-width','1');ring.setAttribute('opacity','.6');rot.appendChild(ring);
+    for(var i=0;i<6;i++){var a=i*60*Math.PI/180,ln=document.createElementNS(NS,'circle');ln.setAttribute('cx',Math.cos(a)*r*.38);ln.setAttribute('cy',Math.sin(a)*r*.38);ln.setAttribute('r',Math.max(4,r*.09));ln.setAttribute('fill','#050505');ln.setAttribute('stroke','#555962');rot.appendChild(ln)}
+    var hub=document.createElementNS(NS,'circle');hub.setAttribute('r',10);hub.setAttribute('fill','#b08d57');rot.appendChild(hub);
+    var key=document.createElementNS(NS,'rect');key.setAttribute('x',-1.5);key.setAttribute('y',-r*.62);key.setAttribute('width',3);key.setAttribute('height',r*.2);key.setAttribute('fill','#d8b878');rot.appendChild(key);
+    g.appendChild(grp);return rot}
+  var rot1,rot2,T2=0,cy=210;
+  function setGear(i){
+    cur=i;var ratio=ratios[i];T2=Math.max(10,Math.round(T1*ratio));var r1=T1*M/2,r2=T2*M/2,total=r1+r2,x1=Math.max(120,(560-total)/2+r1),x2=x1+total;
+    rot1=mk($('#g1'),T1,x1,cy);rot2=mk($('#g2'),T2,x2,cy);
+    $('#gl1').setAttribute('x',x1-30);$('#gl1').setAttribute('y',cy+r1+34);$('#gl1').textContent='DRIVER '+T1+'T';
+    $('#gl2').setAttribute('x',x2-30);$('#gl2').setAttribute('y',cy+r2+34);$('#gl2').textContent='DRIVEN '+T2+'T';
+    $('#gr').textContent=(T2/T1).toFixed(2)+' : 1';$('#go').textContent=Math.round(100*T1/T2)+'% of input';
+    document.querySelectorAll('#gbox button').forEach(function(b,j){b.classList.toggle('on',j===i)})}
+  var gb=$('#gbox');ratios.forEach(function(_,i){var b=document.createElement('button');b.innerHTML=(i+1)+'<small>GEAR</small>';b.setAttribute('aria-label','Gear '+(i+1));b.onclick=function(){setGear(i)};gb.appendChild(b)});
+  setGear(cur);
+  var a1=0,last=performance.now(),boost=0;
+  addEventListener('scroll',function(){boost=Math.min(40,boost+6)},{passive:true});
+  function loop(now){var dt=(now-last)/1000;last=now;boost*=.95;a1+=dt*(40+boost*6);
+    rot1.setAttribute('transform','rotate('+a1+')');
+    rot2.setAttribute('transform','rotate('+(-a1*T1/T2+180/T2)+')');requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+  /* torque curve draw */
+  var T=$('#cT'),P=$('#cP'),A=$('#carea');[T,P].forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=(p===P?'1 7':L);p.dataset.L=L;if(p===T){p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 2.2s cubic-bezier(.22,.7,.1,1)'}else{p.style.opacity=0;p.style.transition='opacity 1.4s .8s'}});
+  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){T.style.strokeDashoffset=0;P.style.opacity=1;A.style.transition='opacity 1.6s 1s';A.style.opacity=1;o.disconnect()}})},{threshold:.4}).observe($('#curve'));
+})();
+</script>
+
+</body>
+</html>
