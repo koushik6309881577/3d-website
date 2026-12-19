@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collection — Royal Enfield</title>
+<meta name="description" content="Six machines. One soul. Spin the 3D showroom and explore each bike.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23b08d57' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23b08d57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="collection">
+<header class="nav" role="banner"><div class="in">
+  <a class="brand" href="index.html" aria-label="Royal Enfield home"><i></i>Royal Enfield</a>
+  <nav aria-label="Primary"><ul class="links"><li><a href="index.html">Overview</a></li><li><a href="engine.html">Engine</a></li><li><a href="powertrain.html">Powertrain</a></li><li><a href="build.html">Build</a></li><li><a href="collection.html" class="on" aria-current="page">Collection</a></li><li><a href="specs.html">Specs</a></li><li><a href="buy.html">Buy</a></li></ul></nav>
+  <a class="btn sm nav-cta" href="buy.html">Experience the Machine</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main>
+<section class="phero" style="padding-bottom:10px">
+  <div class="wrap">
+    <span class="eyebrow rv">The Collection</span>
+    <h1 class="rv d1">Six machines.<br>One soul.</h1>
+    <p class="lead rv d2">Drag the showroom to turn it, or use the arrows. Each machine carries the same heritage — in a different voice.</p>
+  </div>
+</section>
+
+<section style="padding:10px 0 40px;overflow:hidden">
+  <div class="wrap">
+    <div class="ring-wrap" id="rw" aria-roledescription="carousel" aria-label="Motorcycle showroom">
+      <div class="floor"></div>
+      <div class="ring" id="ring"></div>
+    </div>
+    <div class="rnav"><button class="circ" id="prev" aria-label="Previous bike">←</button><div class="rdots" id="dots"></div><button class="circ" id="next" aria-label="Next bike">→</button></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:30px" id="detail">
+  <div class="wrap">
+    <div class="detail">
+      <div id="dtxt">
+        <span class="eyebrow" id="d-tag"></span>
+        <h2 id="d-name" style="margin:14px 0 20px"></h2>
+        <p class="lead" id="d-blurb"></p>
+        <p style="margin-top:22px;color:var(--h)"><span class="swatch" id="d-sw"></span><span id="d-col"></span></p>
+        <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap"><a class="btn solid" id="d-cfg" href="buy.html">Configure this bike →</a><a class="btn ghost" href="specs.html">Compare specs</a></div>
+      </div>
+      <div class="kv" id="dkv"></div>
+    </div>
+    <p class="note">Specifications are indicative published figures and may vary by market and model year — confirm on royalenfield.com.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="hero-still rv">
+      <img src="assets/frames/f081.webp" alt="The black flagship in cinematic light" loading="lazy">
+      <div class="txt"><span class="eyebrow">The flagship</span><h3 style="margin:10px 0 10px;font-size:clamp(26px,3.4vw,44px)">Classic Black</h3><p style="font-size:15px">The machine from the opening film — dark, dusty and ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2 class="rv">Found yours?</h2><div class="row rv d1"><a class="btn solid" href="buy.html">Configure &amp; reserve →</a><a class="btn ghost" href="buy.html#ride">Book a test ride</a></div></div></section>
+
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="index.html"><i></i>Royal Enfield</a><p style="margin-top:18px;font-size:14.5px;max-width:34ch">Built with soul. Engineered for the road. Timeless motorcycling, refined for today.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="index.html">Overview</a></li><li><a href="engine.html">Engine</a></li><li><a href="powertrain.html">Powertrain</a></li><li><a href="build.html">Build</a></li></ul></div>
+    <div><h4>Machines</h4><ul><li><a href="collection.html">Collection</a></li><li><a href="specs.html">Specs</a></li><li><a href="buy.html">Configure</a></li><li><a href="buy.html#ride">Book a test ride</a></li></ul></div>
+    <div><h4>Heritage</h4><ul><li><a href="index.html#heritage">Since 1901</a></li><li><a href="build.html#craft">Craft</a></li><li><a href="engine.html#lab">Assembly lab</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Concept project. Not affiliated with, or endorsed by, Royal Enfield / Eicher Motors Ltd. Royal Enfield is a trademark of its owner.</span><span>Illustrations are stylised; figures are indicative — confirm on royalenfield.com.</span></div>
+</div></footer>
+<script src="js/bikes.js"></script>
+<script src="js/main.js"></script>
+<script>document.querySelectorAll('[data-bike]').forEach(function(el){var b=RE.BIKES.find(function(x){return x.id===el.dataset.bike});if(b)el.innerHTML=RE.bikeImg(b)});</script>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},B=RE.BIKES,N=B.length,STEP=360/N;
+  var ring=$('#ring'),rw=$('#rw'),dots=$('#dots'),idx=0,ang=0,items=[];
+  B.forEach(function(b,i){
+    var d=document.createElement('div');d.className='ritem';d.style.setProperty('--i',i);
+    d.innerHTML='<div class="art">'+RE.bikeImg(b)+'</div>';
+    ring.appendChild(d);items.push(d);
+    var dt=document.createElement('i');dt.onclick=function(){go(i)};dots.appendChild(dt)});
+  function radius(){var w=ring.offsetWidth;return w/2/Math.tan(Math.PI/N)*1.06}
+  function place(){var r=radius();ring.style.setProperty('--r',r+'px');ring.style.transform='translateZ('+(-r)+'px) rotateY('+ang+'deg)'}
+  function norm(i){return((i%N)+N)%N}
+  function fill(){var b=B[idx],rows=[['Engine',b.eng],['Power',b.power],['Torque',b.torque],['Gearbox',b.gears],['Kerb weight',b.weight],['Seat height',b.seat],['Fuel tank',b.fuel],['Brakes',b.brakes]];
+    var t=$('#dtxt');t.style.opacity=0;t.style.transform='translateY(12px)';
+    setTimeout(function(){$('#d-tag').textContent=b.tag;$('#d-name').textContent=b.name;$('#d-blurb').textContent=b.blurb;$('#d-sw').style.background=b.color;$('#d-col').textContent=b.cname;
+      $('#d-cfg').href='buy.html#'+b.id;
+      $('#dkv').innerHTML=rows.map(function(r){return '<div><small>'+r[0]+'</small><b>'+r[1]+'</b></div>'}).join('');
+      t.style.transition='all .7s cubic-bezier(.22,.7,.1,1)';t.style.opacity=1;t.style.transform='none'},220);
+    items.forEach(function(it,i){it.classList.toggle('on',i===idx)});dots.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('on',i===idx)});
+    if(history.replaceState)history.replaceState(null,'','#'+b.id)}
+  function go(i){var cur=norm(Math.round(-ang/STEP)),diff=norm(i-cur);if(diff>N/2)diff-=N;ang-=diff*STEP;idx=norm(i);place();fill()}
+  function step(d){ang-=d*STEP;idx=norm(idx+d);place();fill()}
+  $('#prev').onclick=function(){step(-1)};$('#next').onclick=function(){step(1)};
+  addEventListener('keydown',function(e){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+  /* drag */
+  var down=false,sx=0,sa=0,moved=false;
+  rw.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sa=ang;ring.classList.add('drag');rw.setPointerCapture(e.pointerId)});
+  rw.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;ang=sa+dx*.18;ring.style.transform='translateZ('+(-radius())+'px) rotateY('+ang+'deg)'});
+  function end(){if(!down)return;down=false;ring.classList.remove('drag');var i=norm(Math.round(-ang/STEP));ang=-Math.round(-ang/STEP)*STEP;idx=i;place();fill()}
+  rw.addEventListener('pointerup',end);rw.addEventListener('pointercancel',end);
+  addEventListener('resize',place);
+  var h=location.hash.slice(1),start=Math.max(0,B.findIndex(function(b){return b.id===h}));
+  ang=-start*STEP;idx=start;place();fill();
+  /* gentle idle sway */
+  var t0=performance.now();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)(function s(n){if(!down){var k=Math.sin((n-t0)/2400)*1.4;ring.style.transform='translateZ('+(-radius())+'px) rotateY('+(ang+k)+'deg)'}requestAnimationFrame(s)})(t0);
+})();
+</script>
+
+</body>
+</html>
